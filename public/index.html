@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphQL vs REST API POC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-panel main-header">
+            <h1>REST vs GraphQL</h1>
+            <p>A practical comparison of API architectural styles</p>
+        </header>
+
+        <main class="content-grid">
+            <!-- Overfetching Scenario -->
+            <section class="scenario-card glass-panel" id="scenario-1">
+                <div class="card-header">
+                    <h2>Scenario 1: Over-fetching</h2>
+                    <span class="badge">Problem 1</span>
+                </div>
+                <p>Task: We only want to display a list of all User <strong>names</strong>.</p>
+                <div class="actions">
+                    <button id="btn-rest-1" class="btn btn-rest">Run REST Request</button>
+                    <button id="btn-graphql-1" class="btn btn-graphql">Run GraphQL Query</button>
+                </div>
+                
+                <div class="results-container">
+                    <div class="result-box rest-result">
+                        <h3>REST API Results</h3>
+                        <div class="metrics" id="metrics-rest-1">
+                            <div class="metric"><span class="label">Requests:</span><span class="value" id="req-rest-1">-</span></div>
+                            <div class="metric"><span class="label">Time:</span><span class="value" id="time-rest-1">-</span></div>
+                            <div class="metric"><span class="label">Size:</span><span class="value" id="size-rest-1">-</span></div>
+                        </div>
+                        <div class="network-log" id="log-rest-1"></div>
+                        <pre class="json-display" id="data-rest-1">{}</pre>
+                    </div>
+
+                    <div class="result-box graphql-result">
+                        <h3>GraphQL Results</h3>
+                        <div class="metrics" id="metrics-graphql-1">
+                            <div class="metric"><span class="label">Requests:</span><span class="value" id="req-graphql-1">-</span></div>
+                            <div class="metric"><span class="label">Time:</span><span class="value" id="time-graphql-1">-</span></div>
+                            <div class="metric"><span class="label">Size:</span><span class="value" id="size-graphql-1">-</span></div>
+                        </div>
+                        <div class="network-log" id="log-graphql-1"></div>
+                        <pre class="json-display" id="data-graphql-1">{}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Underfetching Scenario -->
+            <section class="scenario-card glass-panel" id="scenario-2">
+                <div class="card-header">
+                    <h2>Scenario 2: Under-fetching (N+1 Problem)</h2>
+                    <span class="badge">Problem 2</span>
+                </div>
+                <p>Task: Fetch a single user (ID: 1), all their posts, and the comments on those posts.</p>
+                <div class="actions">
+                    <button id="btn-rest-2" class="btn btn-rest">Run REST Requests</button>
+                    <button id="btn-graphql-2" class="btn btn-graphql">Run GraphQL Query</button>
+                </div>
+                
+                <div class="results-container">
+                    <div class="result-box rest-result">
+                        <h3>REST API Results</h3>
+                        <div class="metrics" id="metrics-rest-2">
+                            <div class="metric"><span class="label">Requests:</span><span class="value" id="req-rest-2">-</span></div>
+                            <div class="metric"><span class="label">Time:</span><span class="value" id="time-rest-2">-</span></div>
+                            <div class="metric"><span class="label">Size:</span><span class="value" id="size-rest-2">-</span></div>
+                        </div>
+                        <div class="network-log" id="log-rest-2"></div>
+                        <pre class="json-display" id="data-rest-2">{}</pre>
+                    </div>
+
+                    <div class="result-box graphql-result">
+                        <h3>GraphQL Results</h3>
+                        <div class="metrics" id="metrics-graphql-2">
+                            <div class="metric"><span class="label">Requests:</span><span class="value" id="req-graphql-2">-</span></div>
+                            <div class="metric"><span class="label">Time:</span><span class="value" id="time-graphql-2">-</span></div>
+                            <div class="metric"><span class="label">Size:</span><span class="value" id="size-graphql-2">-</span></div>
+                        </div>
+                        <div class="network-log" id="log-graphql-2"></div>
+                        <pre class="json-display" id="data-graphql-2">{}</pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

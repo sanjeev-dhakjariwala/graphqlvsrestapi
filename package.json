@@ -1,0 +1,19 @@
+{
+  "name": "graphql-restapi",
+  "version": "1.0.0",
+  "description": "POC for REST vs GraphQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-graphql": "^0.12.0",
+    "graphql": "^16.13.0"
+  }
+}
